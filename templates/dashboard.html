@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard Température & Humidité</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 30px; margin: 0; }
+        h1 { text-align: center; color: #163d57; margin-bottom: 40px; }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .card {
+            width: 300px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #1c92d2, #4da3ff);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+        .value { font-size: 38px; font-weight: 700; margin-bottom: 10px; color: #142f43; }
+        .time { color: #616161; font-size: 15px; }
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            background: #1c92d2;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+        .btn:hover { background: #167ab2; }
+    </style>
+</head>
+
+<body>
+
+<h1>Dashboard Température & Humidité (DHT11)</h1>
+
+<div class="container">
+
+    <!-- Carte Température -->
+    <div class="card">
+        <div class="header">Température</div>
+        <div id="tempValue" class="value">-- °C</div>
+        <div id="tempTime" class="time">--</div>
+        <a class="btn" href="/graph-temp/">Voir graphe température</a>
+    </div>
+
+    <!-- Carte Humidité -->
+    <div class="card">
+        <div class="header">Humidité</div>
+        <div id="humValue" class="value">-- %</div>
+        <div id="humTime" class="time">--</div>
+        <a class="btn" href="/graph-hum/">Voir graphe humidité</a>
+    </div>
+
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
