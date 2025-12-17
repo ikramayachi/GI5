@@ -35,3 +35,21 @@ def latest_json(request):
             "timestamp": last["dt"].isoformat(),
         }
     )
+
+
+def incidents_archive(request):
+    """
+    Page d'archives des incidents.
+
+    Pour rester simple, on affiche les 100 dernières mesures avec un
+    indicateur "Incident" si la température sort de la plage normale.
+    """
+    seuil_min = 17.0
+    seuil_max = 40.0
+    mesures = Dht11.objects.order_by("-dt")[:100]
+    context = {
+        "mesures": mesures,
+        "seuil_min": seuil_min,
+        "seuil_max": seuil_max,
+    }
+    return render(request, "incidents.html", context)
