@@ -310,12 +310,12 @@
                     <a href="{% url 'incidents_archive' %}" class="card-badge card-badge-link btn-secondary">Info</a>
                 </div>
                 <div>
-                    <div class="card-time">Plage normale&nbsp;: 17 °C &lt; T &lt; 40 °C</div>
-                    <div class="card-time">Aucune alerte active.</div>
-                    <div class="card-time">Compteur d'événements critique&nbsp;: 0</div>
+                    <div class="card-time">Plage normale&nbsp;: <span id="statusRange">17 °C &lt; T &lt; 40 °C</span></div>
+                    <div class="card-time" id="statusAlert">Aucune alerte active.</div>
+                    <div class="card-time">Compteur d'événements critique&nbsp;: <strong id="statusCounter">0</strong></div>
                 </div>
                 <div class="card-footer status-footer">
-                    <span class="status-footer-text">Configuration des seuils dans le backend</span>
+                    
                     <div class="status-footer-actions">
                         <button type="button" class="btn-secondary btn" id="refreshStatusBtn">Rafraîchir l'état</button>
                         <a href="{% url 'incidents_archive' %}" class="btn">Voir les incidents</a>

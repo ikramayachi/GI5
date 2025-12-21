@@ -30,7 +30,7 @@ class Dhtviews(generics.CreateAPIView):
                     subject="⚠️ Alerte Température élevée",
                     message=f"La température a atteint {temp:.1f} °C à {instance.dt}.",
                     from_email=settings.EMAIL_HOST_USER,
-                        recipient_list=["elmouss@yahoo.com"],
+                        recipient_list=["lahrichiniema610@gmail.com"],
                     fail_silently=True,
                 )
             except Exception as e:

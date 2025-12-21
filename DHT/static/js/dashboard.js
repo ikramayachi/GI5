@@ -61,12 +61,61 @@ async function sendManualMeasure() {
     }
 }
 
+async function loadStatus() {
+    try {
+        const res = await fetch("/status/");
+        if (!res.ok) {
+            console.error("Erreur API /status/:", res.status);
+            return;
+        }
+        const data = await res.json();
+
+        // Mettre à jour la plage normale
+        const rangeEl = document.getElementById("statusRange");
+        if (rangeEl) {
+            rangeEl.textContent = `${data.seuil_min} °C < T < ${data.seuil_max} °C`;
+        }
+
+        // Mettre à jour l'alerte active
+        const alertEl = document.getElementById("statusAlert");
+        if (alertEl) {
+            if (data.has_active_alert && data.last_temp !== null) {
+                alertEl.innerHTML = `<span style="color: #e03131; font-weight: 600;">⚠️ Alerte active : ${data.last_temp.toFixed(1)} °C hors plage normale</span>`;
+            } else {
+                alertEl.textContent = "Aucune alerte active.";
+            }
+        }
+
+        // Mettre à jour le compteur d'incidents
+        const counterEl = document.getElementById("statusCounter");
+        if (counterEl) {
+            counterEl.textContent = data.incidents_count;
+        }
+
+    } catch (e) {
+        console.log("Erreur lors du chargement de l'état :", e);
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     loadLatest(); // chargement initial
+    loadStatus(); // chargement initial de l'état
     setInterval(loadLatest, 5000); // mise à jour toutes les 5 secondes
+    setInterval(loadStatus, 10000); // mise à jour de l'état toutes les 10 secondes
 
     const sendManualBtn = document.getElementById("sendManualBtn");
     if (sendManualBtn) {
         sendManualBtn.addEventListener("click", sendManualMeasure);
+    }
+
+    const refreshStatusBtn = document.getElementById("refreshStatusBtn");
+    if (refreshStatusBtn) {
+        refreshStatusBtn.addEventListener("click", async () => {
+            refreshStatusBtn.disabled = true;
+            refreshStatusBtn.textContent = "Rafraîchissement...";
+            await Promise.all([loadLatest(), loadStatus()]);
+            refreshStatusBtn.disabled = false;
+            refreshStatusBtn.textContent = "Rafraîchir l'état";
+        });
     }
 });
