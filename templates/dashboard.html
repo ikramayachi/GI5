@@ -5,73 +5,348 @@
     <title>Dashboard Température & Humidité</title>
 
     <style>
-        body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 30px; margin: 0; }
-        h1 { text-align: center; color: #163d57; margin-bottom: 40px; }
-        .container {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
+        * {
+            box-sizing: border-box;
         }
-        .card {
-            width: 300px;
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            color: #1b2559;
+        }
+
+        /* Bandeau supérieur */
+        .topbar {
             background: #ffffff;
-            border-radius: 12px;
-            padding: 24px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #e0e6f0;
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
-        .header {
-            background: linear-gradient(135deg, #1c92d2, #4da3ff);
-            color: white;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: .05em;
+
+        .topbar-left {
+            display: flex;
+            flex-direction: column;
         }
-        .value { font-size: 38px; font-weight: 700; margin-bottom: 10px; color: #142f43; }
-        .time { color: #616161; font-size: 15px; }
-        .btn {
-            display: inline-block;
-            margin-top: 18px;
-            background: #1c92d2;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 6px;
-            text-decoration: none;
+
+        .topbar-title {
+            font-size: 20px;
             font-weight: 600;
-            transition: background 0.2s ease;
         }
-        .btn:hover { background: #167ab2; }
+
+        .topbar-subtitle {
+            font-size: 13px;
+            color: #7c8db5;
+            margin-top: 2px;
+        }
+
+        .topbar-link {
+            color: #4d7cff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: #7c8db5;
+        }
+
+        /* Contenu principal */
+        .page {
+            max-width: 1200px;
+            margin: 26px auto 32px;
+            padding: 0 24px;
+        }
+
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px 18px 20px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 150px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #4d7cff;
+        }
+
+        .card-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #edf2ff;
+            color: #4d7cff;
+        }
+
+        .card-badge-link {
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .card-badge-link:hover {
+            background: #dde5ff;
+        }
+
+        .card-value {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1b2559;
+        }
+
+        .card-unit {
+            font-size: 16px;
+            color: #7c8db5;
+            margin-left: 4px;
+        }
+
+        .card-time {
+            margin-top: 4px;
+            font-size: 12px;
+            color: #9aa5c9;
+        }
+
+        .card-footer {
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #9aa5c9;
+        }
+
+        /* Mise en page propre pour la carte État & Alertes */
+        .status-footer {
+            align-items: flex-start;
+        }
+
+        .status-footer-text {
+            max-width: 55%;
+            line-height: 1.4;
+        }
+
+        .status-footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .status-footer-actions .btn {
+            padding-inline: 14px;
+            font-size: 11px;
+        }
+
+        @media (max-width: 1200px) {
+            .status-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .status-footer-text {
+                max-width: 100%;
+            }
+
+            .status-footer-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            background: #4d7cff;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.18s ease, box-shadow 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: #3b66e0;
+            box-shadow: 0 6px 16px rgba(79, 101, 247, 0.35);
+        }
+
+        .btn-secondary {
+            background: #edf2ff;
+            color: #4d7cff;
+        }
+
+        .btn-secondary:hover {
+            background: #dde5ff;
+            box-shadow: none;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .field-row label {
+            min-width: 80px;
+            color: #7c8db5;
+        }
+
+        .field-row input {
+            flex: 1;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid #d3ddf1;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1024px) {
+            .cards-row {
+                grid-template-columns: repeat(2, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .cards-row {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
 <body>
+    <!-- Bandeau / Titre -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="topbar-title">Dashboard Température &amp; Humidité (DHT11)</span>
+            <span class="topbar-subtitle">
+                <a href="{% url 'incidents_archive' %}" class="topbar-link">Archives des incidents</a>
+            </span>
+        </div>
+        <div class="topbar-right">
+            <span>Dernière mise à jour&nbsp;:</span>
+            <span id="lastUpdateLabel">—</span>
+        </div>
+    </header>
 
-<h1>Dashboard Température & Humidité (DHT11)</h1>
+    <!-- Contenu -->
+    <main class="page">
+        <section class="cards-row">
+            <!-- Carte Température -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-title">Température</span>
+                    <span class="card-badge">Capteur DHT11</span>
+                </div>
+                <div>
+                    <span id="tempValue" class="card-value">--</span>
+                    <span class="card-unit">°C</span>
+                    <div id="tempTime" class="card-time">—</div>
+                </div>
+                <div class="card-footer">
+                    <span>Historique complet de la température</span>
+                    <a class="btn" href="/graph-temp/">Voir graphe</a>
+                </div>
+            </article>
 
-<div class="container">
+            <!-- Carte Humidité -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-title">Humidité</span>
+                    <span class="card-badge">Capteur DHT11</span>
+                </div>
+                <div>
+                    <span id="humValue" class="card-value">--</span>
+                    <span class="card-unit">%</span>
+                    <div id="humTime" class="card-time">—</div>
+                </div>
+                <div class="card-footer">
+                    <span>Historique complet de l'humidité</span>
+                    <a class="btn" href="/graph-hum/">Voir graphe</a>
+                </div>
+            </article>
 
-    <!-- Carte Température -->
-    <div class="card">
-        <div class="header">Température</div>
-        <div id="tempValue" class="value">-- °C</div>
-        <div id="tempTime" class="time">--</div>
-        <a class="btn" href="/graph-temp/">Voir graphe température</a>
-    </div>
+            <!-- Carte État / Alertes -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-title">État &amp; Alertes</span>
+                    <a href="{% url 'incidents_archive' %}" class="card-badge card-badge-link btn-secondary">Info</a>
+                </div>
+                <div>
+                    <div class="card-time">Plage normale&nbsp;: <span id="statusRange">17 °C &lt; T &lt; 40 °C</span></div>
+                    <div class="card-time" id="statusAlert">Aucune alerte active.</div>
+                    <div class="card-time">Compteur d'événements critique&nbsp;: <strong id="statusCounter">0</strong></div>
+                </div>
+                <div class="card-footer status-footer">
+                    
+                    <div class="status-footer-actions">
+                        <button type="button" class="btn-secondary btn" id="refreshStatusBtn">Rafraîchir l'état</button>
+                        <a href="{% url 'incidents_archive' %}" class="btn">Voir les incidents</a>
+                    </div>
+                </div>
+            </article>
 
-    <!-- Carte Humidité -->
-    <div class="card">
-        <div class="header">Humidité</div>
-        <div id="humValue" class="value">-- %</div>
-        <div id="humTime" class="time">--</div>
-        <a class="btn" href="/graph-hum/">Voir graphe humidité</a>
-    </div>
+            <!-- Carte Test manuel -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-title">Tester une mesure</span>
+                    <span class="card-badge">Mode démo</span>
+                </div>
+                <div>
+                    <div class="field-row">
+                        <label for="manualTemp">Température</label>
+                        <input id="manualTemp" type="number" step="0.1" placeholder="Ex : 22.5" />
+                    </div>
+                    <div class="field-row">
+                        <label for="manualHum">Humidité</label>
+                        <input id="manualHum" type="number" step="0.1" placeholder="Ex : 45" />
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>Simuler l'envoi d'une mesure (hors production)</span>
+                    <button type="button" class="btn" id="sendManualBtn">Envoyer</button>
+                </div>
+            </article>
+        </section>
+    </main>
 
-</div>
-
-<script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/dashboard.js"></script>
 </body>
 </html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Archives des incidents (DHT11)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f7fb;
+            color: #1b2559;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 40px auto 32px;
+            padding: 0 24px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .btn-link {
+            padding: 8px 18px;
+            border-radius: 6px;
+            background: #4d7cff;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 8px 18px rgba(79, 101, 247, 0.35);
+            transition: background 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-link:hover {
+            background: #3b66e0;
+            box-shadow: 0 10px 22px rgba(79, 101, 247, 0.45);
+        }
+
+        .table-wrapper {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: #4d7cff;
+            color: #ffffff;
+        }
+
+        th,
+        td {
+            padding: 10px 14px;
+            text-align: center;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f5f7ff;
+        }
+
+        tbody tr:hover {
+            background: #e9f0ff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-ok {
+            background: #e6f9ed;
+            color: #2f9e44;
+        }
+
+        .badge-alert {
+            background: #ffe8e8;
+            color: #e03131;
+        }
+
+        @media (max-width: 720px) {
+            table {
+                font-size: 12px;
+            }
+
+            th,
+            td {
+                padding: 8px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>Archives des incidents (DHT11)</h1>
+
+        <div class="toolbar">
+            <a href="{% url 'dashboard' %}" class="btn-link">Retour au dashboard</a>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date &amp; heure</th>
+                        <th>Température (°C)</th>
+                        <th>Humidité (%)</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if mesures %}
+                        {% for m in mesures %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ m.dt|date:"d/m/Y H:i:s" }}</td>
+                            <td>{{ m.temp|floatformat:1 }}</td>
+                            <td>{{ m.hum|floatformat:1 }}</td>
+                            <td>
+                                {% if m.temp < seuil_min or m.temp > seuil_max %}
+                                    <span class="badge badge-alert">Incident</span>
+                                {% else %}
+                                    <span class="badge badge-ok">Normal</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5">Aucune mesure enregistrée pour le moment.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+
+
